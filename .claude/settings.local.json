@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npx tailwindcss *)",
+      "Bash(npm uninstall *)",
+      "Bash(rm -f src/App.css src/assets/react.svg src/assets/hero.png)",
+      "Bash(ls src/assets/)",
+      "Bash(npx tsc *)",
+      "Bash(netstat -ano)",
+      "Bash(powershell *)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(curl -s http://localhost:5180/)",
+      "Bash(curl -s http://localhost:5190/ -o /dev/null -w \"HTTP %{http_code}\\\\n\")",
+      "Skill(run)",
+      "Bash(command -v chromium-cli)",
+      "PowerShell($ErrorActionPreference = 'Continue'; npx playwright screenshot --browser=chromium --channel=chrome --viewport-size=1440,900 http://localhost:5190 \"$env:TEMP\\\\hisaab_dashboard_desktop.png\" 2>&1 | Select-Object -Last 30)",
+      "Bash(npm ls *)"
+    ]
+  }
+}
