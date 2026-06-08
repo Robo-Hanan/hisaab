@@ -1,3 +1,6 @@
+# Secrets — never commit a real Gemini API key (PRD NFR 7.4)
+server/.env
+
 # Logs
 logs
 *.log
