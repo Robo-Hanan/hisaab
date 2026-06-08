@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, ClipboardList, XCircle } from 'lucide-react';
 import { Button } from './Button';
-import { FormField, inputClassName } from './FormField';
+import { FormField } from './FormField';
+import { inputClassName } from '../lib/inputClassName';
 import { CATEGORY_META } from '../lib/categories';
 import { formatAmount } from '../lib/format';
 import { EXPENSE_CATEGORIES, type Category, type ExtractedReceipt, type TransactionType } from '../types/transaction';

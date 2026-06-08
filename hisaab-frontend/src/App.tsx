@@ -8,7 +8,8 @@ import { ScanReceiptModal } from './components/ScanReceiptModal';
 import { DashboardScreen } from './screens/DashboardScreen';
 import { LedgerScreen } from './screens/LedgerScreen';
 import { TaxSummaryScreen } from './screens/TaxSummaryScreen';
-import { ToastProvider, useToast } from './context/ToastContext';
+import { ToastProvider } from './context/ToastContext';
+import { useToast } from './hooks/useToast';
 import { useTransactions } from './hooks/useTransactions';
 import type { Transaction } from './types/transaction';
 

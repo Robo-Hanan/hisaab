@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Modal } from './Modal';
 import { Button } from './Button';
-import { FormField, inputClassName } from './FormField';
+import { FormField } from './FormField';
+import { inputClassName } from '../lib/inputClassName';
 import {
   EXPENSE_CATEGORIES,
   type Category,
@@ -53,12 +54,17 @@ export function ManualEntryModal({ open, onClose, onSubmit, initial }: ManualEnt
   const [values, setValues] = useState<ManualEntryValues>(() => (initial ? valuesFromTransaction(initial) : emptyValues()));
   const [errors, setErrors] = useState<Partial<Record<keyof ManualEntryValues, string>>>({});
 
-  useEffect(() => {
+  // Reset the form whenever the modal opens — adjusted during render (not an
+  // effect) per https://react.dev/learn/you-might-not-need-an-effect, since
+  // the modal stays mounted across opens/closes for its exit animation.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setValues(initial ? valuesFromTransaction(initial) : emptyValues());
       setErrors({});
     }
-  }, [open, initial]);
+  }
 
   const setField = <K extends keyof ManualEntryValues>(key: K, value: ManualEntryValues[K]) => {
     setValues((prev) => {

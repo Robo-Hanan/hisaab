@@ -77,7 +77,8 @@ let callCount = 0;
  * review-card flow (including the "unclear field" warning state) can be
  * demoed without a live AI call. Replace with a real API call — see header.
  */
-export async function extractReceipt(_image: File): Promise<ExtractedReceipt> {
+export async function extractReceipt(image: File): Promise<ExtractedReceipt> {
+  void image; // kept in the signature — the real fetch() call (see header) sends it as form data
   await new Promise((resolve) => setTimeout(resolve, 1800));
 
   const result = SAMPLE_RESULTS[callCount % SAMPLE_RESULTS.length];

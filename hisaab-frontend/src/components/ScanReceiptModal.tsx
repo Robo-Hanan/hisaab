@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Modal } from './Modal';
 import { ReceiptUploadArea } from './ReceiptUploadArea';
 import { ReceiptReviewCard } from './ReceiptReviewCard';
@@ -23,13 +23,18 @@ export function ScanReceiptModal({ open, onClose, onConfirm, onFallbackToManual 
   const [extracted, setExtracted] = useState<ExtractedReceipt | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
 
-  useEffect(() => {
+  // Reset to the upload stage whenever the modal opens — adjusted during
+  // render (not an effect) per https://react.dev/learn/you-might-not-need-an-effect,
+  // since the modal stays mounted across opens/closes for its exit animation.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setStage('upload');
       setExtracted(null);
       setErrorMessage('');
     }
-  }, [open]);
+  }
 
   const handleFile = async (file: File) => {
     setStage('processing');
